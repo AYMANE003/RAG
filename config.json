@@ -1,0 +1,28 @@
+{
+  "comment": "Configuration RAG - Hyperparamètres et choix de modèles",
+  "chunking": {
+    "chunk_size": 600,
+    "chunk_overlap": 150,
+    "description": "Taille des chunks en caractères + overlap pour préserver le contexte"
+  },
+  "embedding": {
+    "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "dimension": 384,
+    "normalize": true,
+    "description": "Modèle multilingual léger pour embeddings (384D)"
+  },
+  "retrieval": {
+    "top_k": 3,
+    "similarity_metric": "cosine",
+    "description": "Nombre de chunks à récupérer + métrique de similarité"
+  },
+  "generation": {
+    "model_name": "google/flan-t5-base",
+    "max_tokens": 256,
+    "temperature": 0.7,
+    "num_beams": 4,
+    "description": "Modèle T5 pour génération + hyperparams"
+  },
+  "device": "auto",
+  "description_device": "auto = détecte GPU si disponible, sinon CPU"
+}
